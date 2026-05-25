@@ -34,14 +34,24 @@ Every prompt version is logged, scored, and reviewable. If you can't audit it, y
 
 -----
 
-## The Data
+## Initial Open-Source Scan
 
-We scanned open-source AI projects and found:
+On May 25, 2026, PromptSonar scanned 30 active open-source AI repositories across JavaScript, TypeScript, and Python.
 
-- 73% had hardcoded secrets in prompt strings
-- 68% had no input validation on user input
-- 54% had conflicting or contradictory instructions
-- 12% had active prompt injection vulnerabilities
+This is an initial static-analysis sample, not a CVE disclosure list. The numbers below are scanner signals in production-like files after excluding docs, tests, examples, fixtures, benchmarks, notebooks, and README/Markdown files. Each finding should be reviewed by maintainers before calling it an exploitable vulnerability.
+
+| Signal | Repos Flagged | Rate |
+| --- | ---: | ---: |
+| High/critical prompt-security signal | 26 / 30 | 87% |
+| High/critical secret or credential signal | 24 / 30 | 80% |
+| High/critical injection or jailbreak signal | 23 / 30 | 77% |
+| Clarity or ambiguity issue | 29 / 30 | 97% |
+
+Average security-pillar score across the sample: 98/100.
+
+That high score matters: aggregate scores alone can hide repeated high-severity rule hits. Rule-level review is required for prompt security.
+
+The dataset is being expanded to 100+ repositories and MCP configs.
 
 -----
 
